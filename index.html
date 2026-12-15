@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Auracart Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --surface:#121212;
+  --surface-2:#181818;
+  --line:#242424;
+  --line-hover:#3a3a3a;
+  --fg:#fafafa;
+  --mute:#9ca3af;
+  --accent:#c6ff00;
+  --accent-ink:#0a0a0a;
+  --danger:#f87171;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(10,10,10,.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.025em}
+.logo b{color:var(--accent)}
+.logo span{color:var(--mute);font-weight:500;font-size:13px;padding-left:6px;border-left:1px solid var(--line)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(198,255,0,.2)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--line-hover);box-shadow:none}
+.btn.danger{background:transparent;color:var(--danger);border-color:rgba(248,113,113,.35)}
+.btn.danger:hover{border-color:var(--danger);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+
+main{padding:28px 0 64px}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+  margin-bottom:20px;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:4px;
+}
+.panel h2{font-size:18px;letter-spacing:-.02em;font-weight:700}
+.sub{color:var(--mute);font-size:13.5px;margin-top:4px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.grid-2{grid-template-columns:1fr}}
+
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+input{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:14px;
+  transition:border-color .15s ease;
+}
+input::placeholder{color:#6b7280}
+input:focus{outline:0;border-color:var(--accent)}
+
+.preview-wrap{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+}
+.prev{
+  width:72px;
+  height:72px;
+  border-radius:9px;
+  object-fit:cover;
+  border:1px solid var(--line);
+  background:var(--bg);
+  flex-shrink:0;
+}
+.preview-caption{font-size:12.5px;color:var(--mute);word-break:break-all}
+
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.msg{font-size:13.5px;color:var(--accent);margin-top:12px;min-height:20px}
+.msg.err{color:var(--danger)}
+
+.row{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:14px 0;
+  border-top:1px solid var(--line);
+}
+.row:first-child{border-top:0;padding-top:4px}
+.row img{
+  width:56px;
+  height:56px;
+  border-radius:9px;
+  object-fit:cover;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  flex-shrink:0;
+}
+.row-info{flex:1;min-width:0}
+.row-title{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-meta{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.row-btns{display:flex;gap:8px;flex-shrink:0}
+.empty{color:var(--mute);padding:20px 0;font-size:14px}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(4px);
+  display:grid;
+  place-items:center;
+  padding:20px;
+  z-index:50;
+}
+.modal-backdrop[hidden]{display:none}
+.modal{
+  width:100%;
+  max-width:400px;
+  background:var(--surface);
+  border:1px solid var(--line-hover);
+  border-radius:var(--radius);
+  padding:22px;
+}
+.modal h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.modal p{font-size:13.5px;color:var(--mute)}
+.modal .actions{justify-content:flex-end;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">aura<b>cart</b><span>Admin</span></a>
+    <div class="nav-actions">
+      <a class="btn ghost sm" href="/">Storefront</a>
+      <button class="btn ghost sm" id="out" type="button" hidden>Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="panel" id="login" hidden>
+    <h2>Sign in</h2>
+    <p class="sub">Authenticate with your Supabase admin account to manage products.</p>
+    <label for="em">Email</label>
+    <input id="em" type="email" autocomplete="username" placeholder="you@example.com">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="actions">
+      <button class="btn" id="go" type="button">Log in</button>
+    </div>
+    <p class="msg" id="lm" role="status"></p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="panel">
+      <h2 id="ft">Add product</h2>
+      <p class="sub">Enter a direct image URL (for example, from your host or Supabase Storage) and destination link.</p>
+
+      <label for="t">Product title</label>
+      <input id="t" placeholder="Wireless Mechanical Keyboard — Compact Layout">
+
+      <div class="grid-2">
+        <div>
+          <label for="l">Destination URL</label>
+          <input id="l" type="url" placeholder="https://www.amazon.in/dp/...?tag=yourtag-21">
+        </div>
+        <div>
+          <label for="c">Category (optional)</label>
+          <input id="c" placeholder="Keyboards">
+        </div>
+      </div>
+
+      <label for="img">Image URL</label>
+      <input id="img" type="url" placeholder="https://example.com/product-image.jpg">
+
+      <div class="preview-wrap" id="pv-box" hidden>
+        <img id="pv" class="prev" alt="Product preview">
+        <div class="preview-caption" id="pv-url"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="save" type="button">Save product</button>
+        <button class="btn ghost" id="cancel" type="button" hidden>Cancel edit</button>
+      </div>
+      <p class="msg" id="m" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Catalog</h2>
+        <span class="sub" id="count">0 items</span>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="confirm-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title">Confirm action</h3>
+    <p id="modal-desc"></p>
+    <div class="actions">
+      <button class="btn ghost sm" id="modal-cancel" type="button">Cancel</button>
+      <button class="btn danger sm" id="modal-ok" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>window.CFG = window.CFG || { ready: false };</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+const isHttpUrl = u => {
+  try {
+    const p = new URL(String(u || "").trim());
+    return p.protocol === "https:" || p.protocol === "http:";
+  } catch {
+    return false;
+  }
+};
+
+const fallbackImg = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#181818"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="12">No Image</text></svg>'
+);
+
+function setMsg(text, isError = false) {
+  const el = $("m");
+  el.textContent = text;
+  el.classList.toggle("err", Boolean(isError));
+}
+
+function askConfirm(title, desc, okLabel = "Confirm") {
+  return new Promise(resolve => {
+    $("modal-title").textContent = title;
+    $("modal-desc").textContent = desc;
+    $("modal-ok").textContent = okLabel;
+    const backdrop = $("confirm-modal");
+    backdrop.hidden = false;
+
+    const cleanup = ans => {
+      backdrop.hidden = true;
+      $("modal-ok").removeEventListener("click", onOk);
+      $("modal-cancel").removeEventListener("click", onCancel);
+      backdrop.removeEventListener("click", onBackdrop);
+      resolve(ans);
+    };
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    const onBackdrop = e => { if (e.target === backdrop) cleanup(false); };
+
+    $("modal-ok").addEventListener("click", onOk);
+    $("modal-cancel").addEventListener("click", onCancel);
+    backdrop.addEventListener("click", onBackdrop);
+  });
+}
+
+if (!CFG.ready) {
+  $("main").innerHTML = `
+    <section class="panel">
+      <h2>Configuration required</h2>
+      <p class="sub">Set <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>config.js</code> before using the admin dashboard.</p>
+    </section>
+  `;
+  throw new Error("Missing Supabase configuration");
+}
+
+const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+let editingId = null;
+let items = [];
+
+function updatePreview(url) {
+  const clean = String(url || "").trim();
+  if (isHttpUrl(clean)) {
+    $("pv").src = clean;
+    $("pv-url").textContent = clean;
+    $("pv-box").hidden = false;
+  } else {
+    $("pv").src = fallbackImg;
+    $("pv-url").textContent = "";
+    $("pv-box").hidden = true;
+  }
+}
+
+$("img").addEventListener("input", e => updatePreview(e.target.value));
+$("pv").addEventListener("error", () => { $("pv").src = fallbackImg; });
+
+function showSession(session) {
+  $("login").hidden = Boolean(session);
+  $("app").hidden = !session;
+  $("out").hidden = !session;
+  if (session) refresh();
+}
+
+sb.auth.getSession().then(({ data }) => showSession(data.session));
+sb.auth.onAuthStateChange((_event, session) => showSession(session));
+
+$("go").addEventListener("click", async () => {
+  $("lm").textContent = "Signing in...";
+  const { error } = await sb.auth.signInWithPassword({
+    email: $("em").value.trim(),
+    password: $("pw").value
+  });
+  $("lm").textContent = error ? error.message : "";
+});
+
+$("out").addEventListener("click", () => sb.auth.signOut());
+
+function resetForm() {
+  editingId = null;
+  $("t").value = "";
+  $("l").value = "";
+  $("c").value = "";
+  $("img").value = "";
+  updatePreview("");
+  $("ft").textContent = "Add product";
+  $("cancel").hidden = true;
+}
+
+$("cancel").addEventListener("click", () => {
+  resetForm();
+  setMsg("");
+});
+
+$("save").addEventListener("click", async () => {
+  const title = $("t").value.trim();
+  const link = $("l").value.trim();
+  const category = $("c").value.trim() || null;
+  const imageUrl = $("img").value.trim();
+
+  if (!title || !isHttpUrl(link) || !isHttpUrl(imageUrl)) {
+    setMsg("Please enter a valid title, http(s) destination URL, and http(s) image URL.", true);
+    return;
+  }
+
+  if (/amazon\./i.test(link) && !/[?&]tag=/i.test(link)) {
+    const proceed = await askConfirm(
+      "Missing affiliate tag",
+      "This Amazon URL does not include a tag= parameter. Save it anyway?",
+      "Save anyway"
+    );
+    if (!proceed) return;
+  }
+
+  $("save").disabled = true;
+  setMsg("Saving...");
+
+  const payload = { title, link, category, image_url: imageUrl };
+  const query = editingId
+    ? sb.from("products").update(payload).eq("id", editingId)
+    : sb.from("products").insert(payload);
+
+  const { error } = await query;
+  $("save").disabled = false;
+
+  if (error) {
+    setMsg(error.message, true);
+    return;
+  }
+
+  setMsg(editingId ? "Product updated." : "Product added.");
+  resetForm();
+  refresh();
+});
+
+async function refresh() {
+  const { data, error } = await sb
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    setMsg(error.message, true);
+    return;
+  }
+
+  items = Array.isArray(data) ? data : [];
+  $("count").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+
+  $("list").innerHTML = items.length
+    ? items.map(item => {
+        const thumbSrc = isHttpUrl(item.image_url) ? item.image_url : fallbackImg;
+        return `
+          <div class="row">
+            <img src="${esc(thumbSrc)}" alt="${esc(item.title)}" onerror="this.onerror=null;this.src='${esc(fallbackImg)}'">
+            <div class="row-info">
+              <div class="row-title">${esc(item.title)}</div>
+              <div class="row-meta">${esc(item.category || "Uncategorized")} · ${esc(item.link)}</div>
+            </div>
+            <div class="row-btns">
+              <button class="btn ghost sm" type="button" data-edit="${esc(item.id)}">Edit</button>
+              <button class="btn danger sm" type="button" data-del="${esc(item.id)}">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("")
+    : '<p class="empty">No products added yet.</p>';
+}
+
+$("list").addEventListener("click", async e => {
+  const delId = e.target.dataset.del;
+  const editId = e.target.dataset.edit;
+
+  if (delId) {
+    const ok = await askConfirm(
+      "Delete product",
+      "This action removes the product from your catalog permanently.",
+      "Delete"
+    );
+    if (!ok) return;
+    const { error } = await sb.from("products").delete().eq("id", delId);
+    if (error) {
+      setMsg(error.message, true);
+      return;
+    }
+    if (editingId === delId) resetForm();
+    setMsg("Product deleted.");
+    refresh();
+    return;
+  }
+
+  if (editId) {
+    const target = items.find(x => String(x.id) === String(editId));
+    if (!target) return;
+    editingId = target.id;
+    $("t").value = target.title || "";
+    $("l").value = target.link || "";
+    $("c").value = target.category || "";
+    $("img").value = target.image_url || "";
+    updatePreview(target.image_url || "");
+    $("ft").textContent = "Edit product";
+    $("cancel").hidden = false;
+    setMsg("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+</script>
+</body>
+</html>
